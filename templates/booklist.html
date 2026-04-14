@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block titile %}
+Book List
+{% endblock %}
+{% block main %}
+<h1>Book List</h1>
+<div class="row">
+{% for i in books %}
+    <div class="col-3 ">
+        <div class="card" style="width: 18rem;">
+            <img src="{{ i.picture.url }}" class="card-img-top h-100" alt="...">
+            <div class="card-body">
+                <h5 class="card-title">{{ i.title }}</h5>
+                <p class="card-text">{{ i.description | slice:50 }}</p>
+                <a href="{% url 'book_detail' pk=i.pk %}" class="btn btn-primary">Batafsil</a>
+            </div>
+        </div>
+    </div>
+{% endfor %}
+</div>
+
+{% endblock %}
