@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block titile %}
+Profile
+{% endblock %}
+{% block main %}
+<h1>Profile</h1>
+<div class="row">
+    <div class="col-3">
+        <img src="{{ user.picture.url }}" alt="Admin Image" class="w-100">
+    </div>
+    <div class="col-9">
+        <form method="post">
+            {% csrf_token %}
+            <input name="username" value="{{ user.username }}">
+            <input name="email" value="{{ user.email }}"/>
+            <input name="first_name" value="{{ user.first_name }}"/>
+            <input name="last_name" value="{{ user.last_name }}"/>
+            <input type="image" name="picture" value="{{ user.image.url }}" />
+            <button type="submit">Change</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
